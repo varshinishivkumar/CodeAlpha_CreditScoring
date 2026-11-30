@@ -270,3 +270,20 @@ print("\nModel and Preprocessor Saved Successfully!")
 loaded_model = joblib.load("models/credit_scoring_model.pkl")
 
 print("\nSaved Model Loaded Successfully!")
+# Load the saved preprocessor
+loaded_preprocessor = joblib.load("models/preprocessor.pkl")
+
+# Select one applicant from the testing dataset
+sample_applicant = X_test.iloc[[0]]
+
+# Transform the applicant's data
+sample_processed = loaded_preprocessor.transform(sample_applicant)
+
+# Predict credit risk
+prediction = loaded_model.predict(sample_processed)[0]
+
+# Display the result
+if prediction == 0:
+    print("\nPredicted Credit Risk: Good Credit")
+else:
+    print("\nPredicted Credit Risk: Bad Credit")
